@@ -1,0 +1,27 @@
+
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+
+class BasePage:
+
+    def __init__(self, driver):
+        self.driver = driver
+
+    def wait_for_element(self, locator):
+        wait = WebDriverWait(self.driver, 10)
+        return wait.until(
+            EC.visibility_of_element_located(locator)
+        )
+
+    def click(self, locator):
+        self.wait_for_element(locator).click()
+
+    def enter_text(self, locator, text):
+        self.wait_for_element(locator).send_keys(text)
+
+    def get_text(self, locator):
+        return self.wait_for_element(locator).text
+
+    def clear_text(self, locator):
+        self.wait_for_element(locator).clear()
