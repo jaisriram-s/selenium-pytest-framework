@@ -23,3 +23,5 @@ class LoginPage(BasePage):
 
     def get_message(self):
         return self.get_text(self.message)
+
+# Updated through Github workflow practice
